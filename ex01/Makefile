@@ -5,6 +5,7 @@ RESET = \033[0m
 
 SRC = src/main.cpp \
 		src/clapTrap.cpp \
+		src/scavTrap.cpp \
 
 NAME = ScavTrap
 

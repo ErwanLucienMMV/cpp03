@@ -6,7 +6,7 @@ ClapTrap::ClapTrap() :
 		_energyPoints(10),
 		_attackDamages(0)
 {
-	std::cout << "Default constructor called" << std::endl;
+	std::cout << "Default ClapTrap constructor called" << std::endl;
 }
 ClapTrap::ClapTrap(std::string name) : 
 		_name(name), 
@@ -14,7 +14,7 @@ ClapTrap::ClapTrap(std::string name) :
 		_energyPoints(10),
 		_attackDamages(0)
 {
-	std::cout << "Named constructor called with name " << name << std::endl;
+	std::cout << "Named ClapTrap constructor called with name " << name << std::endl;
 }
 
 ClapTrap::~ClapTrap()
@@ -22,7 +22,15 @@ ClapTrap::~ClapTrap()
 	std::cout << "Destructor called on ClapTrap " << this->_name << std::endl;
 }
 
-ClapTrap & ClapTrap::operator=(ClapTrap &origin)
+ClapTrap::ClapTrap(const ClapTrap& other) : _name(other._name),
+	_hitPoints(other._hitPoints),
+    _energyPoints(other._energyPoints),
+    _attackDamages(other._attackDamages)
+{
+    std::cout << "ClapTrap copy constructor called\n";
+}
+
+ClapTrap & ClapTrap::operator=(const ClapTrap &origin)
 {
 	std::cout << "Copy assignment operator '=' called" << std::endl;
 	if (this != &origin)
@@ -34,12 +42,12 @@ ClapTrap & ClapTrap::operator=(ClapTrap &origin)
 	}
 	return (*this);
 }
-bool ClapTrap::isDead(void)
+bool ClapTrap::isDead(void) const
 {
 	return (this->_hitPoints <= 0);
 }
 		
-bool ClapTrap::isExhausted(void)
+bool ClapTrap::isExhausted(void) const
 {
 	return (this->_energyPoints <= 0);
 }
@@ -103,7 +111,7 @@ void ClapTrap::beRepaired(unsigned int amount)
 	}
 }
 
-void ClapTrap::printStatus(void)
+void ClapTrap::printStatus(void) const
 {
 	std::cout << "Information about that clapTrap\n";
 	std::cout << "name: "<< _name << '\n';

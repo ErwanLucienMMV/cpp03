@@ -7,6 +7,8 @@
 class ClapTrap
 {
 	private:
+
+	protected:
 		std::string _name;
 		int _hitPoints;
 		int _energyPoints;
@@ -15,14 +17,15 @@ class ClapTrap
 	public:
 		ClapTrap();
 		ClapTrap(std::string name);
-		~ClapTrap();
-		ClapTrap & operator=(ClapTrap &origin);
-		bool isDead(void);
-		bool isExhausted(void);
-		void attack(const std::string& target);
+		virtual ~ClapTrap();
+		ClapTrap(const ClapTrap& other);
+		ClapTrap & operator=(const ClapTrap &origin);
+		bool isDead(void) const;
+		bool isExhausted(void) const;
+		virtual void attack(const std::string& target);
 		void takeDamage(unsigned int amount);
 		void beRepaired(unsigned int amount);
-		void printStatus(void);
+		virtual void printStatus(void) const;
 };
 
 #endif

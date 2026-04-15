@@ -1,7 +1,9 @@
 #include "clapTrap.hpp"
+#include "scavTrap.hpp"
 
 int main()
 {
+	{
 	std::cout << "=== Default constructor ===\n";
     ClapTrap a;
     a.printStatus();
@@ -43,6 +45,42 @@ int main()
     std::cout << "\n=== Copy assignment ===\n";
     a = c;
     a.printStatus();
+	}
+	{
+	std::cout << "\n=== ScavTrap ===\n";
+    std::cout << "\n=== CONSTRUCTION TEST ===\n";
+    ScavTrap a("Alpha");
+    ScavTrap b("Beta");
 
-    return 0;
+    std::cout << "\n=== BASIC BEHAVIOR TEST ===\n";
+    a.attack("Target A");
+    a.takeDamage(30);
+    a.beRepaired(20);
+
+    std::cout << "\n=== SPECIAL ABILITY TEST ===\n";
+    a.guardGate();
+    a.guardGate(); // should show already guarding
+
+    std::cout << "\n=== COPY CONSTRUCTOR TEST ===\n";
+    ScavTrap c(a);
+
+    std::cout << "\n=== ASSIGNMENT OPERATOR TEST ===\n";
+    b = a;
+
+    std::cout << "\n=== STATUS TEST ===\n";
+    a.printStatus();
+    b.printStatus();
+    c.printStatus();
+
+    std::cout << "\n=== POLYMORPHISM TEST (IMPORTANT) ===\n";
+    ClapTrap* ptr = new ScavTrap("Gamma");
+
+    ptr->attack("Polymorphic Target");
+    ptr->printStatus();
+
+    delete ptr; // must show correct destructor order
+
+    std::cout << "\n=== END OF MAIN ===\n";
+	}
+	return 0;
 }
